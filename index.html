@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Syed Mujtaba Gillani — AI/ML & LLM Engineer</title>
+<meta name="description" content="AI & Machine Learning Engineer · LLM & RAG Developer · Full-Stack Developer (Next.js, React) · BSCS Student at Air University, Islamabad.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS — agent-pipeline identity
+   Mint→teal accent, near-black, technical type stack
+============================================================ */
+:root{
+  --bg:        #0a0d0f;
+  --surface:   #11161a;
+  --surface-2: #161c21;
+  --line:      rgba(255,255,255,0.08);
+  --line-soft: rgba(255,255,255,0.05);
+  --text:      #e9edf0;
+  --muted:     #6b7680;
+  --muted-2:   #8b96a0;
+  --mint:      #7ef0b0;
+  --teal:      #3dd0c9;
+  --mint-dim:  rgba(126,240,176,0.10);
+  --mint-line: rgba(126,240,176,0.28);
+  --amber:     #f0b86e;
+  --ff-d: 'Space Grotesk', sans-serif;
+  --ff-b: 'Inter', sans-serif;
+  --ff-m: 'IBM Plex Mono', monospace;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff-b);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--mint);color:#0a0d0f}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--mint)}
+
+.gradient-text{
+  background:linear-gradient(120deg,var(--mint) 0%, var(--teal) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--ff-m);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;color:var(--mint);
+  margin-bottom:1.1rem;
+}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint-line);flex-shrink:0}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal-left,.reveal-right{transition:none;opacity:1;transform:none}
+  *{animation-duration:0.01ms!important}
+}
+
+/* ============================================================
+   PIPELINE RAIL — connects sections like a running graph
+============================================================ */
+.pipeline-rail{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom, transparent, var(--line) 4%, var(--line) 96%, transparent);
+  z-index:0;pointer-events:none;
+}
+.node-marker{
+  position:absolute;left:50%;transform:translate(-50%,-50%);
+  width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--line);
+  z-index:2;transition:border-color .4s, box-shadow .4s, background .4s;
+}
+.node-marker.active{border-color:var(--mint);background:var(--mint);box-shadow:0 0 16px var(--mint-line)}
+.node-tag{
+  position:absolute;left:calc(50% + 26px);top:50%;transform:translateY(-50%);
+  font-family:var(--ff-m);font-size:0.62rem;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;
+}
+
+/* ============================================================
+   NAV
+============================================================ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.15rem 3rem;
+  transition:background .4s,border-color .4s,padding .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(10,13,15,0.88);backdrop-filter:blur(20px);border-color:var(--line);padding-top:.8rem;padding-bottom:.8rem}
+.nav-logo{font-family:var(--ff-d);font-weight:700;font-size:1.05rem;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+.nav-logo .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint-line)}
+nav ul{display:flex;gap:2.1rem;list-style:none;align-items:center}
+nav ul a{font-family:var(--ff-m);font-size:0.7rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;transition:color .2s;position:relative}
+nav ul a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1px;background:var(--mint);transition:width .25s var(--ease)}
+nav ul a:hover{color:var(--text)}
+nav ul a:hover::after{width:100%}
+.nav-cta{background:var(--mint);color:#0a0d0f!important;padding:0.5rem 1.3rem;border-radius:4px;font-weight:600!important;font-family:var(--ff-d)!important;letter-spacing:0!important;transition:transform .2s,box-shadow .2s!important}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{transform:translateY(-2px)!important;box-shadow:0 10px 24px rgba(126,240,176,0.22)!important}
+
+/* ============================================================
+   HERO — pipeline as thesis
+============================================================ */
+#hero{
+  min-height:100svh;display:flex;align-items:center;
+  padding:7rem 3rem 4rem;position:relative;overflow:hidden;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 75% 65% at 30% 40%, #000 30%, transparent 100%);
+}
+.hero-grid{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr 0.85fr;gap:3rem;align-items:center;position:relative;z-index:1}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--mint-dim);border:1px solid var(--mint-line);color:var(--mint);
+  font-family:var(--ff-m);font-size:0.68rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.4rem 0.9rem;border-radius:3rem;margin-bottom:1.8rem;
+  animation:fadeUp .7s var(--ease) both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+.hero-name{
+  font-family:var(--ff-d);font-size:clamp(2.6rem,5.4vw,4.2rem);font-weight:700;
+  line-height:1.04;letter-spacing:-0.02em;margin-bottom:1.3rem;
+  animation:fadeUp .7s var(--ease) .08s both;
+}
+
+.hero-role-row{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  font-family:var(--ff-m);font-size:0.92rem;color:var(--muted-2);margin-bottom:1.5rem;
+  animation:fadeUp .7s var(--ease) .16s both;
+}
+.hero-role-row .prompt{color:var(--mint)}
+#typewriter{color:var(--text)}
+.cursor-blink{display:inline-block;width:2px;height:1.05em;background:var(--mint);margin-left:1px;vertical-align:middle;animation:blink .9s steps(1) infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-tagline{
+  font-size:1.04rem;color:var(--muted-2);max-width:520px;line-height:1.75;
+  margin-bottom:2.3rem;font-weight:300;
+  animation:fadeUp .7s var(--ease) .24s both;
+}
+.hero-tagline strong{color:var(--text);font-weight:500}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:2.2rem;animation:fadeUp .7s var(--ease) .32s both}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:#0a0d0f;
+  font-family:var(--ff-d);font-weight:600;font-size:0.85rem;padding:0.78rem 1.6rem;border-radius:4px;
+  transition:transform .22s,box-shadow .22s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(126,240,176,0.2)}
+.btn-primary svg{transition:transform .2s}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--text);
+  font-family:var(--ff-d);font-weight:600;font-size:0.85rem;padding:0.78rem 1.6rem;border-radius:4px;
+  transition:border-color .22s,background .22s,transform .22s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+
+.hero-meta{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;animation:fadeUp .7s var(--ease) .4s both}
+.hero-meta-item{display:flex;align-items:center;gap:7px;color:var(--muted);font-family:var(--ff-m);font-size:0.72rem;letter-spacing:0.04em}
+.hero-meta a.hero-meta-item:hover{color:var(--mint)}
+.hero-meta-sep{color:var(--line)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* hero pipeline visual — the signature element */
+.hero-visual{position:relative;animation:fadeUp .8s var(--ease) .3s both}
+.pipeline-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:1.6rem 1.5rem;position:relative;overflow:hidden;
+}
+.pipeline-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem}
+.pipeline-card-title{font-family:var(--ff-m);font-size:0.66rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+.pipeline-card-status{display:flex;align-items:center;gap:6px;font-family:var(--ff-m);font-size:0.62rem;color:var(--mint)}
+.pipeline-card-status .dot{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+
+.flow-step{
+  display:flex;align-items:center;gap:0.85rem;padding:0.75rem 0.6rem;
+  border-radius:6px;transition:background .3s;
+}
+.flow-step .step-icon{
+  width:30px;height:30px;border-radius:7px;flex-shrink:0;
+  display:grid;place-items:center;font-size:0.85rem;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.flow-step.on .step-icon{background:var(--mint-dim);border-color:var(--mint-line)}
+.flow-step .step-text .t{font-family:var(--ff-d);font-size:0.82rem;font-weight:600;color:var(--text)}
+.flow-step .step-text .s{font-family:var(--ff-m);font-size:0.66rem;color:var(--muted);margin-top:1px}
+.flow-connector{width:1px;height:14px;background:var(--line);margin-left:1.55rem}
+.flow-connector.on{background:var(--mint-line)}
+
+/* ============================================================
+   STATS BAR
+============================================================ */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:1;background:var(--bg)}
+.stat-item{text-align:center;padding:2rem 1rem;border-right:1px solid var(--line);transition:background .25s}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:var(--surface)}
+.stat-num{font-family:var(--ff-d);font-size:2.1rem;font-weight:700;color:var(--mint);letter-spacing:-0.03em;line-height:1;margin-bottom:0.4rem}
+.stat-label{font-family:var(--ff-m);font-size:0.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+
+/* ============================================================
+   SHARED SECTION SCAFFOLDING
+============================================================ */
+section{position:relative}
+.section-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.heading-xl{font-family:var(--ff-d);font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-0.02em;line-height:1.12}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+#about{background:var(--surface);padding:7rem 3rem}
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:5rem;align-items:start}
+.id-card{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+  padding:1.6rem;position:relative;
+}
+.id-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.3rem}
+.id-card-label{font-family:var(--ff-m);font-size:0.6rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+.id-card-status{font-family:var(--ff-m);font-size:0.62rem;color:var(--mint);display:flex;align-items:center;gap:5px}
+.id-card-status .dot{width:5px;height:5px;border-radius:50%;background:var(--mint)}
+.id-avatar{
+  width:100%;aspect-ratio:1/1;border-radius:8px;background:linear-gradient(145deg,#16201c,#0e1614);
+  display:grid;place-items:center;margin-bottom:1.2rem;border:1px solid var(--line);overflow:hidden;position:relative;
+}
+.id-avatar img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(8%);transition:filter .4s}
+.id-avatar:hover img{filter:grayscale(0%)}
+.id-avatar svg{width:60%;height:60%;opacity:0.85}
+.id-name{font-family:var(--ff-d);font-size:1.05rem;font-weight:700;margin-bottom:0.2rem}
+.id-role{font-family:var(--ff-m);font-size:0.7rem;color:var(--mint);margin-bottom:1rem;line-height:1.5}
+.id-row{display:flex;justify-content:space-between;padding:0.55rem 0;border-top:1px solid var(--line-soft);font-family:var(--ff-m);font-size:0.7rem}
+.id-row .k{color:var(--muted)}
+.id-row .v{color:var(--text);text-align:right}
+
+.about-heading{font-family:var(--ff-d);font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:700;letter-spacing:-0.02em;line-height:1.18;margin-bottom:1.3rem}
+.about-body p{color:var(--muted-2);font-weight:300;line-height:1.85;margin-bottom:1.05rem;font-size:0.96rem}
+.about-body p strong{color:var(--text);font-weight:500}
+.about-pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.6rem}
+.about-pill{
+  background:rgba(255,255,255,0.03);border:1px solid var(--line);color:var(--muted-2);
+  font-family:var(--ff-m);font-size:0.72rem;padding:0.32rem 0.78rem;border-radius:4px;
+  transition:border-color .2s,color .2s,background .2s,transform .2s;cursor:default;
+}
+.about-pill:hover{border-color:var(--mint-line);color:var(--mint);background:var(--mint-dim);transform:translateY(-2px)}
+
+/* ============================================================
+   PROJECTS — node cards in the pipeline
+============================================================ */
+#projects{padding:7rem 3rem;background:var(--bg)}
+.projects-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.2rem;gap:1.5rem}
+.projects-grid{display:flex;flex-direction:column;gap:1.4rem}
+
+.project-card{
+  display:grid;grid-template-columns:280px 1fr;gap:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  transition:border-color .3s, transform .3s;
+}
+.project-card:hover{border-color:rgba(126,240,176,0.22);transform:translateY(-2px)}
+
+.project-visual{position:relative;overflow:hidden;background:var(--surface-2);min-height:220px}
+.project-visual svg{width:100%;height:100%;position:relative;z-index:1}
+.project-visual-tag{
+  position:absolute;top:12px;left:12px;z-index:2;
+  background:rgba(10,13,15,0.7);border:1px solid var(--line);backdrop-filter:blur(6px);
+  font-family:var(--ff-m);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);
+  padding:0.28rem 0.7rem;border-radius:3rem;
+}
+.project-visual-live{
+  position:absolute;bottom:12px;left:12px;z-index:2;
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--ff-m);font-size:0.6rem;color:var(--mint);
+  background:rgba(10,13,15,0.7);border:1px solid var(--mint-line);backdrop-filter:blur(6px);
+  padding:0.28rem 0.7rem;border-radius:3rem;
+}
+.project-visual-live .dot{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+
+.project-body{padding:1.7rem 2rem;display:flex;flex-direction:column}
+.project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.6rem}
+.project-title{font-family:var(--ff-d);font-size:1.18rem;font-weight:700;letter-spacing:-0.01em}
+.project-status{font-family:var(--ff-m);font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.project-status.live{color:var(--mint);background:var(--mint-dim);border:1px solid var(--mint-line)}
+.project-status.repo{color:var(--muted-2);background:rgba(255,255,255,0.04);border:1px solid var(--line)}
+.project-desc{color:var(--muted-2);font-size:0.88rem;line-height:1.75;font-weight:300;margin-bottom:1.2rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.3rem}
+.project-tag{background:var(--mint-dim);border:1px solid rgba(126,240,176,0.15);color:var(--mint);font-family:var(--ff-m);font-size:0.63rem;padding:0.2rem 0.6rem;border-radius:3rem;letter-spacing:0.02em}
+.project-links{display:flex;gap:1.3rem;align-items:center;margin-top:auto}
+.project-link{display:inline-flex;align-items:center;gap:5px;color:var(--text);font-family:var(--ff-d);font-size:0.78rem;font-weight:600;transition:color .2s}
+.project-link:hover{color:var(--mint)}
+.project-link svg{width:13px;height:13px}
+
+@media (min-width:961px){
+  .project-card:nth-child(even){grid-template-columns:1fr 280px}
+  .project-card:nth-child(even) .project-visual{order:2}
+}
+
+/* ============================================================
+   TECH STRIP
+============================================================ */
+.tech-strip{padding:1.4rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.tech-track{display:flex;width:max-content;animation:scroll-left 32s linear infinite}
+.tech-strip:hover .tech-track{animation-play-state:paused}
+@keyframes scroll-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tech-item{display:inline-flex;align-items:center;gap:0.9rem;padding:0 2.2rem;font-family:var(--ff-m);font-size:0.7rem;letter-spacing:0.05em;color:var(--muted);white-space:nowrap}
+.tech-item::after{content:'/';color:var(--mint-line)}
+
+/* ============================================================
+   SKILLS
+============================================================ */
+#skills{background:var(--surface);padding:7rem 3rem}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem;border-radius:8px;overflow:hidden}
+.skill-group{background:var(--bg);padding:2.2rem;transition:background .25s}
+.skill-group:hover{background:var(--surface-2)}
+.skill-group-header{display:flex;align-items:center;gap:10px;margin-bottom:1.3rem}
+.skill-group-icon{width:30px;height:30px;background:var(--mint-dim);border:1px solid var(--mint-line);border-radius:6px;display:grid;place-items:center;flex-shrink:0}
+.skill-group-title{font-family:var(--ff-d);font-size:0.78rem;font-weight:700;letter-spacing:0.02em;color:var(--text)}
+.skill-pills{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-pill{background:rgba(255,255,255,0.03);border:1px solid var(--line);color:var(--muted-2);font-family:var(--ff-b);font-size:0.82rem;padding:0.34rem 0.82rem;border-radius:4px;transition:border-color .2s,color .2s,background .2s,transform .2s;cursor:default}
+.skill-pill:hover{border-color:var(--mint-line);color:var(--mint);background:var(--mint-dim);transform:translateY(-2px)}
+.skill-pill.hi{background:var(--mint-dim);border-color:var(--mint-line);color:var(--mint)}
+
+/* ============================================================
+   TIMELINE
+============================================================ */
+#education{padding:7rem 3rem;background:var(--bg)}
+.timeline{position:relative;padding-left:2rem;margin-top:3rem}
+.timeline::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 2.8rem 2rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .3s,background .3s}
+.tl-item:hover .tl-dot,.tl-item.active .tl-dot{background:var(--mint);border-color:var(--mint);box-shadow:0 0 12px var(--mint-line)}
+.tl-date{font-family:var(--ff-m);font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--mint);margin-bottom:0.5rem}
+.tl-title{font-family:var(--ff-d);font-size:1.1rem;font-weight:700;letter-spacing:-0.01em;margin-bottom:0.2rem}
+.tl-org{font-family:var(--ff-m);font-size:0.76rem;color:var(--muted);margin-bottom:0.65rem}
+.tl-desc{font-size:0.87rem;color:var(--muted-2);line-height:1.75;font-weight:300;max-width:580px}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+#contact{padding:7rem 3rem;background:var(--surface);text-align:center}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-heading{font-family:var(--ff-d);font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin:0.9rem 0}
+.contact-sub{color:var(--muted-2);font-weight:300;line-height:1.75;margin-bottom:2.3rem;font-size:0.95rem}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:0.8rem}
+.contact-link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);color:var(--text);font-family:var(--ff-d);font-size:0.82rem;font-weight:600;padding:0.7rem 1.5rem;border-radius:4px;transition:border-color .2s,color .2s,background .2s,transform .2s}
+.contact-link:hover{border-color:var(--mint-line);color:var(--mint);background:var(--mint-dim);transform:translateY(-2px)}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{padding:1.4rem 3rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
+footer p{font-family:var(--ff-m);font-size:0.68rem;color:var(--muted)}
+footer span{color:var(--mint)}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:960px){
+  nav{padding:1rem 1.4rem}
+  nav ul{gap:0}
+  nav ul li:not(:last-child){display:none}
+  #hero{padding:6rem 1.4rem 3rem}
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero-visual{order:-1}
+  #about,#projects,#skills,#education,#contact{padding:4.5rem 1.4rem}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .id-card{max-width:280px}
+  .project-card{grid-template-columns:1fr!important}
+  .project-card .project-visual{order:0!important;min-height:160px}
+  .skills-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .stat-item:nth-child(2){border-right:none}
+  .projects-top{flex-direction:column;align-items:flex-start;gap:1.1rem}
+  footer{flex-direction:column;gap:0.4rem;text-align:center}
+}
+@media (max-width:480px){
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .hero-actions{flex-direction:column}
+  .btn-primary,.btn-ghost{justify-content:center}
+}
+
+/* keyboard focus visibility */
+a:focus-visible, button:focus-visible{outline:2px solid var(--mint); outline-offset:3px; border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ NAV ============================================================ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SMG<span class="dot"></span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================ HERO ============================================================ -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> Open to internships &amp; opportunities</div>
+
+      <h1 class="hero-name">
+        Syed Mujtaba Gillani —<br>
+        <span class="gradient-text">building agentic AI systems</span><br>
+        that research, reason &amp; ship.
+      </h1>
+
+      <div class="hero-role-row">
+        <span class="prompt">&gt;</span>
+        <span id="typewriter"></span><span class="cursor-blink"></span>
+      </div>
+
+      <p class="hero-tagline">
+        <strong>AI &amp; ML Engineer · LLM &amp; RAG Developer · Full-Stack Developer.</strong>
+        6th semester BSCS student at Air University, Islamabad — shipping multi-agent
+        research engines, computer-vision systems, and production web apps.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          View Projects
+          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/mujtabagillani33" target="_blank" rel="noopener" class="btn-ghost">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="15"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <a href="mailto:syedmujtabagillani786@gmail.com" class="hero-meta-item">✉ Email</a>
+        <span class="hero-meta-sep">·</span>
+        <a href="https://linkedin.com/in/syed-mujtaba-gillani" target="_blank" rel="noopener" class="hero-meta-item">in LinkedIn</a>
+        <span class="hero-meta-sep">·</span>
+        <span class="hero-meta-item">📍 Islamabad, Pakistan</span>
+      </div>
+    </div>
+
+    <!-- signature: live agent pipeline visual -->
+    <div class="hero-visual">
+      <div class="pipeline-card">
+        <div class="pipeline-card-head">
+          <span class="pipeline-card-title">// build pipeline</span>
+          <span class="pipeline-card-status"><span class="dot"></span> running</span>
+        </div>
+
+        <div class="flow-step on" data-step>
+          <div class="step-icon">🎯</div>
+          <div class="step-text"><div class="t">Plan</div><div class="s">define the problem &amp; scope</div></div>
+        </div>
+        <div class="flow-connector on"></div>
+
+        <div class="flow-step" data-step>
+          <div class="step-icon">🔎</div>
+          <div class="step-text"><div class="t">Research</div><div class="s">papers, APIs, real datasets</div></div>
+        </div>
+        <div class="flow-connector"></div>
+
+        <div class="flow-step" data-step>
+          <div class="step-icon">⚙️</div>
+          <div class="step-text"><div class="t">Build</div><div class="s">models, agents, full-stack apps</div></div>
+        </div>
+        <div class="flow-connector"></div>
+
+        <div class="flow-step" data-step>
+          <div class="step-icon">🚀</div>
+          <div class="step-text"><div class="t">Ship</div><div class="s">deployed &amp; demo-ready</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ STATS ============================================================ -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num" data-count="5">0</div>
+    <div class="stat-label">Projects Shipped</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.08s">
+    <div class="stat-num">6th</div>
+    <div class="stat-label">Semester BSCS</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.16s">
+    <div class="stat-num" data-count="2">0</div>
+    <div class="stat-label">Live AI Apps</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.24s">
+    <div class="stat-num">LLM</div>
+    <div class="stat-label">Core Specialization</div>
+  </div>
+</div>
+
+<!-- ============================================================ ABOUT ============================================================ -->
+<section id="about">
+  <div class="section-inner about-grid">
+    <div class="reveal-left">
+      <div class="id-card">
+        <div class="id-card-top">
+          <span class="id-card-label">profile.json</span>
+          <span class="id-card-status"><span class="dot"></span>active</span>
+        </div>
+        <div class="id-avatar">
+          <img src="profile.jpg" alt="Syed Mujtaba Gillani"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'">
+          <svg viewBox="0 0 100 100" fill="none" style="display:none">
+            <circle cx="50" cy="38" r="16" stroke="var(--mint)" stroke-width="2" opacity="0.7"/>
+            <path d="M22 84c0-15 12-26 28-26s28 11 28 26" stroke="var(--mint)" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="46" stroke="var(--mint)" stroke-width="1" opacity="0.18"/>
+          </svg>
+        </div>
+        <div class="id-name">Syed Mujtaba Gillani</div>
+        <div class="id-role">AI &amp; ML Engineer · LLM &amp; RAG Developer · Full-Stack Developer</div>
+        <div class="id-row"><span class="k">University</span><span class="v">Air University</span></div>
+        <div class="id-row"><span class="k">Location</span><span class="v">Islamabad, PK</span></div>
+        <div class="id-row"><span class="k">Status</span><span class="v" style="color:var(--mint)">Open to work</span></div>
+        <div class="id-row"><span class="k">Focus</span><span class="v">Agentic AI / LLMs</span></div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="eyebrow">About</div>
+      <h2 class="about-heading">
+        I build systems that don't just run —<br>
+        <span class="gradient-text">they reason about what they're doing.</span>
+      </h2>
+      <div class="about-body">
+        <p>
+          I'm <strong>Syed Mujtaba Gillani</strong>, an AI &amp; Machine Learning Engineer and full-stack
+          developer in my <strong>6th semester of BSCS at Air University</strong>, Islamabad. I completed
+          an internship at <strong>Siber Koza</strong>, a NASTP-backed startup, and I'm actively looking
+          for the next role to grow in.
+        </p>
+        <p>
+          My work sits at the intersection of <strong>LLMs, multi-agent systems, and computer vision</strong>.
+          I've shipped a live multi-agent research engine, a Gemini-powered business analyst, a full
+          voice-AI pipeline, and cross-platform mobile and web apps — production code across the stack,
+          not just notebooks.
+        </p>
+        <p>
+          Right now I'm deepening my work in <strong>agentic architectures and RAG pipelines</strong> while
+          building <strong>SENTINELAI</strong>, my final-year project: a multi-user intelligent monitoring
+          and tracking framework using YOLOv8, DeepSORT, and pose estimation, supervised by Dr. Ahmad Jalal.
+        </p>
+      </div>
+      <div class="about-pills">
+        <span class="about-pill">Python</span>
+        <span class="about-pill">LangChain</span>
+        <span class="about-pill">Google Gemini</span>
+        <span class="about-pill">OpenAI / Groq APIs</span>
+        <span class="about-pill">Next.js · React</span>
+        <span class="about-pill">Flutter · Dart</span>
+        <span class="about-pill">Node.js</span>
+        <span class="about-pill">PyTorch</span>
+        <span class="about-pill">C++</span>
+        <span class="about-pill">RAG Systems</span>
+        <span class="about-pill">Computer Vision</span>
+        <span class="about-pill">Prompt Engineering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROJECTS ============================================================ -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-top reveal">
+      <div>
+        <div class="eyebrow">Featured Work</div>
+        <h2 class="heading-xl">Projects</h2>
+      </div>
+      <a href="https://github.com/mujtabagillani33" target="_blank" rel="noopener" class="btn-ghost">All on GitHub →</a>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- 01 DeepTrace -->
+      <div class="project-card reveal">
+        <div class="project-visual">
+          <span class="project-visual-tag">Next.js · LangGraph</span>
+          <span class="project-visual-live"><span class="dot"></span>Live</span>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#11161a"/><stop offset="100%" stop-color="#0a0d0f"/>
+              </linearGradient>
+            </defs>
+            <rect width="280" height="220" fill="url(#g1)"/>
+            <g opacity="0.5">
+              <rect x="40" y="34" width="200" height="1" fill="#2a3238"/>
+              <rect x="40" y="64" width="200" height="1" fill="#2a3238"/>
+              <rect x="40" y="94" width="200" height="1" fill="#2a3238"/>
+              <rect x="40" y="124" width="200" height="1" fill="#2a3238"/>
+              <rect x="40" y="154" width="200" height="1" fill="#2a3238"/>
+              <rect x="40" y="184" width="200" height="1" fill="#2a3238"/>
+            </g>
+            <rect x="98" y="20" width="84" height="26" rx="5" fill="#161c21" stroke="#7ef0b0" stroke-width="1.3"/>
+            <text x="140" y="37" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#7ef0b0">Planner</text>
+            <line x1="140" y1="46" x2="140" y2="68" stroke="#3dd0c9" stroke-width="1.3"/>
+            <rect x="80" y="68" width="120" height="26" rx="5" fill="#161c21" stroke="#f0b86e" stroke-width="1.3"/>
+            <text x="140" y="85" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#f0b86e">Human Review</text>
+            <line x1="140" y1="94" x2="140" y2="116" stroke="#3dd0c9" stroke-width="1.3"/>
+            <rect x="88" y="116" width="104" height="26" rx="5" fill="#161c21" stroke="#3dd0c9" stroke-width="1.3"/>
+            <text x="140" y="133" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#3dd0c9">Researcher</text>
+            <line x1="140" y1="142" x2="140" y2="164" stroke="#3dd0c9" stroke-width="1.3"/>
+            <rect x="92" y="164" width="96" height="26" rx="5" fill="#161c21" stroke="#7ef0b0" stroke-width="1.3"/>
+            <text x="140" y="181" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#7ef0b0">Analyst</text>
+            <circle cx="140" cy="14" r="2.4" fill="#7ef0b0"><animate attributeName="cy" values="14;200;14" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="3.2s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">DeepTrace</h3>
+            <span class="project-status live">Live</span>
+          </div>
+          <p class="project-desc">
+            Autonomous multi-agent research engine. A Planner agent decomposes any goal into sub-tasks,
+            a human approves the plan, a Researcher agent runs real-time web search via Tavily, and an
+            Analyst agent synthesizes findings with hallucination detection into an executive report —
+            all streamed live over SSE.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js 15</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Groq · LLaMA 3.3 70B</span>
+            <span class="project-tag">Tavily</span>
+            <span class="project-tag">Multi-Agent</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mujtabagillani33/deeptrace" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+            <a href="https://deeptrace-chi.vercel.app" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2H3a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V9M9 2h5v5M9 7l5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 NexaSight -->
+      <div class="project-card reveal">
+        <div class="project-visual">
+          <span class="project-visual-tag">Streamlit · Gemini</span>
+          <span class="project-visual-live"><span class="dot"></span>Live</span>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#11161a"/><stop offset="100%" stop-color="#0a0d0f"/></linearGradient></defs>
+            <rect width="280" height="220" fill="url(#g2)"/>
+            <rect x="24" y="24" width="232" height="172" rx="6" fill="#0e1316" stroke="#1d2429"/>
+            <rect x="24" y="24" width="232" height="28" rx="6" fill="#161c21"/>
+            <circle cx="40" cy="38" r="3.5" fill="#f0b86e" opacity="0.7"/>
+            <circle cx="52" cy="38" r="3.5" fill="#7ef0b0" opacity="0.7"/>
+            <text x="64" y="41" font-family="IBM Plex Mono" font-size="8" fill="#6b7680">nexasight — analyst.py</text>
+            <g>
+              <rect x="40" y="68" width="36" height="80" fill="#1a232199"/>
+              <rect x="40" y="98" width="36" height="50" fill="#7ef0b0" opacity="0.65"/>
+              <rect x="88" y="68" width="36" height="80" fill="#1a232199"/>
+              <rect x="88" y="78" width="36" height="70" fill="#3dd0c9" opacity="0.65"/>
+              <rect x="136" y="68" width="36" height="80" fill="#1a232199"/>
+              <rect x="136" y="116" width="36" height="32" fill="#7ef0b0" opacity="0.45"/>
+              <line x1="40" y1="148" x2="240" y2="148" stroke="#2a3238"/>
+            </g>
+            <rect x="192" y="68" width="48" height="64" rx="4" fill="#161c21" stroke="#3dd0c9" stroke-width="1"/>
+            <text x="216" y="88" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#3dd0c9">PDF</text>
+            <text x="216" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#8b96a0">CSV</text>
+            <text x="216" y="112" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#8b96a0">XLSX</text>
+            <rect x="40" y="166" width="200" height="14" rx="3" fill="#161c21" stroke="#1d2429"/>
+            <rect x="40" y="166" width="132" height="14" rx="3" fill="#7ef0b0" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">NexaSight</h3>
+            <span class="project-status live">Live</span>
+          </div>
+          <p class="project-desc">
+            An AI business analyst that reads PDF, CSV, and Excel files and turns them into plain-language
+            insights and recommendations using Google Gemini. Deployed and publicly usable on Streamlit
+            Cloud — built for non-technical users to query their own data conversationally.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Streamlit</span>
+            <span class="project-tag">Gemini API</span>
+            <span class="project-tag">Data Analysis</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mujtabagillani33/NexaSight-AI-Business-Analyst" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+            <a href="https://nexasight-ai-business-analyst-d4prcodealwfqxgltva9du.streamlit.app/" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2H3a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V9M9 2h5v5M9 7l5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Aura-Vox -->
+      <div class="project-card reveal">
+        <div class="project-visual">
+          <span class="project-visual-tag">STT → LLM → TTS</span>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#11161a"/><stop offset="100%" stop-color="#0a0d0f"/></linearGradient></defs>
+            <rect width="280" height="220" fill="url(#g3)"/>
+            <g opacity="0.9">
+              <rect x="30" y="120" width="4" height="20" rx="2" fill="#3dd0c9"><animate attributeName="height" values="20;46;20" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="120;107;120" dur="1.1s" repeatCount="indefinite"/></rect>
+              <rect x="40" y="110" width="4" height="40" rx="2" fill="#3dd0c9"><animate attributeName="height" values="40;70;40" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="110;95;110" dur="0.9s" repeatCount="indefinite"/></rect>
+              <rect x="50" y="100" width="4" height="60" rx="2" fill="#3dd0c9"><animate attributeName="height" values="60;30;60" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="100;115;100" dur="1.3s" repeatCount="indefinite"/></rect>
+              <rect x="60" y="115" width="4" height="30" rx="2" fill="#3dd0c9"><animate attributeName="height" values="30;54;30" dur="1s" repeatCount="indefinite"/><animate attributeName="y" values="115;103;115" dur="1s" repeatCount="indefinite"/></rect>
+              <rect x="70" y="122" width="4" height="16" rx="2" fill="#3dd0c9"><animate attributeName="height" values="16;36;16" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="122;112;122" dur="1.2s" repeatCount="indefinite"/></rect>
+            </g>
+            <text x="20" y="95" font-family="IBM Plex Mono" font-size="8" fill="#6b7680">listening...</text>
+            <line x1="92" y1="130" x2="118" y2="130" stroke="#2a3238" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <circle cx="148" cy="130" r="24" fill="#161c21" stroke="#7ef0b0" stroke-width="1.3"/>
+            <text x="148" y="125" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#7ef0b0">Gemini</text>
+            <text x="148" y="136" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#8b96a0">reasoning</text>
+            <line x1="172" y1="130" x2="198" y2="130" stroke="#2a3238" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <g opacity="0.9">
+              <path d="M210 130 Q216 110 222 130 T234 130" stroke="#f0b86e" stroke-width="1.6" fill="none"><animate attributeName="d" values="M210 130 Q216 110 222 130 T234 130; M210 130 Q216 145 222 130 T234 130; M210 130 Q216 110 222 130 T234 130" dur="1.4s" repeatCount="indefinite"/></path>
+              <path d="M210 130 Q216 122 222 130 T234 130" stroke="#f0b86e" stroke-width="1" fill="none" opacity="0.5"/>
+            </g>
+            <text x="222" y="95" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#6b7680">speaking</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">Aura-Vox</h3>
+            <span class="project-status repo">Repo</span>
+          </div>
+          <p class="project-desc">
+            A complete conversational voice AI pipeline: AssemblyAI converts speech to text, Google
+            Gemini handles reasoning and response generation, and gTTS speaks the reply back —
+            with session memory so the assistant keeps context across a conversation.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">AssemblyAI</span>
+            <span class="project-tag">Gemini API</span>
+            <span class="project-tag">gTTS</span>
+            <span class="project-tag">Voice AI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mujtabagillani33/Aura-Vox" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 Shopsphere -->
+      <div class="project-card reveal">
+        <div class="project-visual">
+          <span class="project-visual-tag">Flutter · Dart</span>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#11161a"/><stop offset="100%" stop-color="#0a0d0f"/></linearGradient></defs>
+            <rect width="280" height="220" fill="url(#g4)"/>
+            <rect x="106" y="18" width="68" height="184" rx="14" fill="#0e1316" stroke="#1d2429" stroke-width="1.5"/>
+            <rect x="112" y="30" width="56" height="148" rx="3" fill="#161c21"/>
+            <rect x="118" y="38" width="44" height="30" rx="3" fill="#1a2321" stroke="#7ef0b0" stroke-width="0.8" opacity="0.8"/>
+            <rect x="118" y="72" width="44" height="30" rx="3" fill="#1a2321" stroke="#3dd0c9" stroke-width="0.8" opacity="0.8"/>
+            <rect x="118" y="106" width="44" height="30" rx="3" fill="#1a2321" stroke="#f0b86e" stroke-width="0.8" opacity="0.8"/>
+            <rect x="118" y="144" width="44" height="12" rx="6" fill="#7ef0b0" opacity="0.75"/>
+            <circle cx="140" cy="186" r="4" fill="#2a3238"/>
+            <circle cx="60" cy="60" r="3" fill="#f0b86e" opacity="0.6"><animate attributeName="cy" values="60;160;60" dur="3.4s" repeatCount="indefinite"/></circle>
+            <circle cx="220" cy="80" r="3" fill="#3dd0c9" opacity="0.6"><animate attributeName="cy" values="80;180;80" dur="2.8s" repeatCount="indefinite"/></circle>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">Shopsphere</h3>
+            <span class="project-status repo">Repo</span>
+          </div>
+          <p class="project-desc">
+            A full-featured e-commerce mobile app built in Flutter — product browsing, cart management,
+            and a complete checkout flow. One codebase, native performance on Android and iOS.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Flutter</span>
+            <span class="project-tag">Dart</span>
+            <span class="project-tag">Mobile UI/UX</span>
+            <span class="project-tag">State Management</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mujtabagillani33/Shopsphere" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 Petroleum Management System -->
+      <div class="project-card reveal">
+        <div class="project-visual">
+          <span class="project-visual-tag">C++ · OOP</span>
+          <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#11161a"/><stop offset="100%" stop-color="#0a0d0f"/></linearGradient></defs>
+            <rect width="280" height="220" fill="url(#g5)"/>
+            <rect x="48" y="30" width="76" height="50" rx="4" fill="#161c21" stroke="#f0b86e" stroke-width="1.2"/>
+            <text x="86" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#f0b86e">class Pump</text>
+            <rect x="156" y="30" width="76" height="50" rx="4" fill="#161c21" stroke="#3dd0c9" stroke-width="1.2"/>
+            <text x="194" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#3dd0c9">class Tank</text>
+            <line x1="86" y1="80" x2="86" y2="100" stroke="#2a3238"/>
+            <line x1="194" y1="80" x2="194" y2="100" stroke="#2a3238"/>
+            <line x1="86" y1="100" x2="194" y2="100" stroke="#2a3238"/>
+            <rect x="102" y="100" width="76" height="50" rx="4" fill="#161c21" stroke="#7ef0b0" stroke-width="1.2"/>
+            <text x="140" y="122" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#7ef0b0">class Station</text>
+            <text x="140" y="136" text-anchor="middle" font-family="IBM Plex Mono" font-size="6" fill="#8b96a0">: public Manager</text>
+            <line x1="140" y1="150" x2="140" y2="172" stroke="#2a3238"/>
+            <rect x="92" y="172" width="96" height="30" rx="4" fill="#161c21" stroke="#2a3238" stroke-width="1.2"/>
+            <text x="140" y="190" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#6b7680">main.cpp</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">Petroleum Management System</h3>
+            <span class="project-status repo">Repo</span>
+          </div>
+          <p class="project-desc">
+            A 2nd-semester OOP project in C++ modeling a petroleum station's operations — inheritance,
+            composition, and encapsulation applied to a real-world management system. Strong foundations
+            in software architecture and data structures.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">C++</span>
+            <span class="project-tag">OOP</span>
+            <span class="project-tag">Data Structures</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mujtabagillani33/Petroleum-Management-System" target="_blank" rel="noopener" class="project-link">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TECH STRIP ============================================================ -->
+<div class="tech-strip">
+  <div class="tech-track" id="techTrack"></div>
+</div>
+
+<!-- ============================================================ SKILLS ============================================================ -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="eyebrow">Tech Stack</div>
+      <h2 class="heading-xl">Skills &amp; Tools</h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <div class="skill-group-header">
+          <div class="skill-group-icon">🤖</div>
+          <span class="skill-group-title">AI / ML &amp; LLMs</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">LLMs &amp; Agentic Systems</span>
+          <span class="skill-pill hi">LangChain / LangGraph</span>
+          <span class="skill-pill hi">RAG Systems</span>
+          <span class="skill-pill hi">Google Gemini API</span>
+          <span class="skill-pill">OpenAI / Groq APIs</span>
+          <span class="skill-pill">PyTorch</span>
+          <span class="skill-pill">Computer Vision</span>
+          <span class="skill-pill">NLP</span>
+          <span class="skill-pill">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal" style="transition-delay:.06s">
+        <div class="skill-group-header">
+          <div class="skill-group-icon">💻</div>
+          <span class="skill-group-title">Languages</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Python</span>
+          <span class="skill-pill hi">JavaScript / TypeScript</span>
+          <span class="skill-pill hi">C++</span>
+          <span class="skill-pill">Dart</span>
+          <span class="skill-pill">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal" style="transition-delay:.12s">
+        <div class="skill-group-header">
+          <div class="skill-group-icon">🌐</div>
+          <span class="skill-group-title">Web Development</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Next.js</span>
+          <span class="skill-pill hi">React</span>
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Express.js</span>
+          <span class="skill-pill">MongoDB / PostgreSQL</span>
+          <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal" style="transition-delay:.18s">
+        <div class="skill-group-header">
+          <div class="skill-group-icon">📱</div>
+          <span class="skill-group-title">Mobile &amp; Tools</span>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill hi">Flutter</span>
+          <span class="skill-pill">Firebase</span>
+          <span class="skill-pill">Git &amp; GitHub</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Vercel</span>
+          <span class="skill-pill">VS Code</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EDUCATION ============================================================ -->
+<section id="education">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Background</div>
+    <h2 class="heading-xl reveal">Education &amp; Journey</h2>
+    <div class="timeline">
+
+      <div class="tl-item reveal active">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2022 — 2027</div>
+        <div class="tl-title">Bachelor of Science in Computer Science</div>
+        <div class="tl-org">Air University, Islamabad · 6th Semester</div>
+        <div class="tl-desc">Pursuing BSCS with a focus on AI, ML, and software engineering. Currently building SENTINELAI — a multi-user intelligent monitoring and tracking framework — as my final-year project under Dr. Ahmad Jalal.</div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:.08s">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2025 — Present</div>
+        <div class="tl-title">AI/ML Engineering Internship</div>
+        <div class="tl-org">Siber Koza (NASTP Startup)</div>
+        <div class="tl-desc">Gained hands-on industry experience in applied AI/ML engineering at a NASTP-backed startup, working alongside production teams on real systems.</div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:.16s">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2024 — Present</div>
+        <div class="tl-title">Agentic AI &amp; LLM Engineering</div>
+        <div class="tl-org">Independent Project Building</div>
+        <div class="tl-desc">Deepened expertise in LLMs, multi-agent orchestration, and production AI deployment. Shipped DeepTrace (live multi-agent research engine) and NexaSight (live AI business analyst).</div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:.24s">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2024</div>
+        <div class="tl-title">Full-Stack Web Development</div>
+        <div class="tl-org">React · Node.js · MongoDB</div>
+        <div class="tl-desc">Completed a comprehensive full-stack course covering React, Node.js, Express, MongoDB, REST APIs, authentication, and deployment.</div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:.32s">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2023</div>
+        <div class="tl-title">Mobile Development — Flutter</div>
+        <div class="tl-org">Personal Project · Shopsphere</div>
+        <div class="tl-desc">Built a full e-commerce mobile app in Flutter/Dart, mastering cross-platform development, state management, and mobile UI/UX.</div>
+      </div>
+
+      <div class="tl-item reveal" style="transition-delay:.4s">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2022</div>
+        <div class="tl-title">Systems Programming — C++</div>
+        <div class="tl-org">OOP Course · Petroleum Management System</div>
+        <div class="tl-desc">Developed a full OOP C++ management system as a 2nd-semester project, building strong foundations in software architecture and data structures.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT ============================================================ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="eyebrow reveal" style="justify-content:center">Get In Touch</div>
+    <h2 class="contact-heading reveal">
+      Let's build<br>something <span class="gradient-text">that ships.</span>
+    </h2>
+    <p class="contact-sub reveal" style="transition-delay:.1s">
+      Open to internships, research collaborations, and full-time opportunities —
+      especially in AI/ML, LLM engineering, and agentic systems.
+    </p>
+    <div class="contact-links reveal" style="transition-delay:.2s">
+      <a href="mailto:syedmujtabagillani786@gmail.com" class="contact-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" width="15"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 5l7 5 7-5" stroke-linecap="round"/></svg>
+        Email Me
+      </a>
+      <a href="https://github.com/mujtabagillani33" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 16 16" fill="currentColor" width="15"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/syed-mujtaba-gillani" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 16 16" fill="currentColor" width="15"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer>
+  <p>© 2026 <span>Syed Mujtaba Gillani</span> · Built with HTML, CSS &amp; JS</p>
+  <p>Islamabad, Pakistan 🇵🇰</p>
+</footer>
+
+<script>
+/* ---- Navbar scroll ---- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ---- Reveal on scroll ---- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+/* ---- Counters ---- */
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.count;
+    if (!target) return;
+    let n = 0;
+    const step = () => {
+      n += 1;
+      el.textContent = n + '+';
+      if (n < target) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+/* ---- Typewriter ---- */
+const phrases = [
+  'AI & ML Engineer',
+  'LLM & RAG Developer',
+  'Multi-Agent Systems Builder',
+  'Full-Stack Developer',
+  'BSCS @ Air University',
+];
+let pi = 0, ci = 0, deleting = false;
+const tw = document.getElementById('typewriter');
+function type() {
+  const phrase = phrases[pi];
+  if (!deleting) {
+    tw.textContent = phrase.slice(0, ++ci);
+    if (ci === phrase.length) { deleting = true; setTimeout(type, 1500); return; }
+  } else {
+    tw.textContent = phrase.slice(0, --ci);
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(type, deleting ? 40 : 70);
+}
+type();
+
+/* ---- Hero pipeline step animation ---- */
+const steps = document.querySelectorAll('[data-step]');
+const connectors = document.querySelectorAll('.flow-connector');
+let activeStep = 0;
+setInterval(() => {
+  steps.forEach((s, i) => s.classList.toggle('on', i <= activeStep));
+  connectors.forEach((c, i) => c.classList.toggle('on', i < activeStep));
+  activeStep = (activeStep + 1) % steps.length;
+}, 1600);
+
+/* ---- Tech strip marquee ---- */
+const techs = [
+  'Python','LangChain','RAG','Next.js','React','Google Gemini',
+  'TypeScript','Node.js','PyTorch','MongoDB','Flutter','C++',
+  'Dart','Streamlit','Groq','AssemblyAI','Express.js','Computer Vision',
+];
+const track = document.getElementById('techTrack');
+[...techs, ...techs].forEach(t => {
+  const span = document.createElement('span');
+  span.className = 'tech-item';
+  span.textContent = t;
+  track.appendChild(span);
+});
+</script>
+</body>
+</html>
